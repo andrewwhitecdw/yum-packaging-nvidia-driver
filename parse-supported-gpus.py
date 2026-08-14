@@ -13,23 +13,27 @@ def main():
         print("usage: %s supported-gpus.json com.nvidia.driver.metainfo.xml" % sys.argv[0])
         return 1
 
-    json_input = open(sys.argv[1])
-    gpus_raw = json.load(json_input)
     legacy = 'legacybranch'
     devids = []
 
-    for product in gpus_raw["chips"]:
+    with open(sys.argv[1], encoding='utf-8') as json_input:
+        gpus_raw = json.load(json_input)
 
-        if legacy not in product.keys():
+    for product in gpus_raw["chips"]:
+        if legacy not in product:
 
             devid = int(product["devid"], 16)
-            if not devid in devids:
+            if devid not in devids:
                 devids.append(devid)
 
     appstream_xml = ElementTree.parse(sys.argv[2])
     root = appstream_xml.getroot()
-    provides = ElementTree.Element('provides')
-    root.append(provides)
+    provides = root.find('provides')
+    if provides is None:
+        provides = ElementTree.Element('provides')
+        root.append(provides)
+    else:
+        provides.clear()
 
     for devid in devids:
         modalias = ElementTree.SubElement(provides, "modalias")
