@@ -28,8 +28,14 @@ def main():
 
     appstream_xml = ElementTree.parse(sys.argv[2])
     root = appstream_xml.getroot()
-    provides = ElementTree.Element('provides')
-    root.append(provides)
+    provides = root.find('provides')
+    if provides is None:
+        provides = ElementTree.Element('provides')
+        root.append(provides)
+    else:
+        # Remove existing modalias entries so the script is idempotent
+        for existing in provides.findall('modalias'):
+            provides.remove(existing)
 
     for devid in devids:
         modalias = ElementTree.SubElement(provides, "modalias")
