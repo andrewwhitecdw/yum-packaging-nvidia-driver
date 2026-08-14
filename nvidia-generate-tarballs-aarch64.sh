@@ -10,8 +10,8 @@ set_vars() {
 }
 
 run_file_get() {
-    printf "Downloading installer ${RUN_FILE}... "
-    [[ -f $RUN_FILE ]] || wget -c -q ${DL_SITE}/${PLATFORM}/${VERSION}/$RUN_FILE
+    printf 'Downloading installer %s... ' "$RUN_FILE"
+    [ -f "$RUN_FILE" ] || wget -c -q "${DL_SITE}/${PLATFORM}/${VERSION}/$RUN_FILE"
     printf "OK\n"
 }
 
@@ -43,7 +43,7 @@ cleanup_folder() {
         nvidia-installer* .manifest make* mk* tls_test* libglvnd_install_checker \
         libnvidia-llvmnvgpu.so.*
 
-    if [ "${ARCH}" == x86_64 ]; then
+    if [ "${ARCH}" = x86_64 ]; then
         rm -fr \
           32/libGLESv1_CM.so.* 32/libGLESv2.so.* 32/libGLdispatch.so.* 32/libOpenGL.so.* 32/libGLX.so.* 32/libGL.so.1* 32/libEGL.so.1* \
           32/libnvidia-egl-wayland.so.* 32/libnvidia-egl-gbm.so.* 32/libnvidia-egl-xcb.so.* 32/libnvidia-egl-xlib.so.* \
@@ -70,7 +70,7 @@ create_tarball() {
     mv ${TEMP_UNPACK}/kernel ${KMOD_LEGACY}/
     mv ${TEMP_UNPACK}/firmware ${KMOD_COMMON}/
 
-    if [ "$ARCH" == x86_64 ]; then
+    if [ "$ARCH" = x86_64 ]; then
 
         USR_32=nvidia-driver-${VERSION}-i386
 
@@ -84,7 +84,7 @@ create_tarball() {
 
     rm -fr ${TEMP_UNPACK}
 
-    for tarball in ${KMOD_OPEN} ${KMOD_LEGACY} ${KMOD_COMMON} ${USR_64} ${USR_32}; do
+    for tarball in ${KMOD_OPEN} ${KMOD_LEGACY} ${KMOD_COMMON} ${USR_64}${USR_32:+ ${USR_32}}; do
 
         printf "Creating tarball $tarball... "
 
