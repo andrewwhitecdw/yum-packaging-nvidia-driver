@@ -288,7 +288,7 @@ install -p -m 0644 -D nvidia_layers.json %{buildroot}%{_datadir}/vulkan/implicit
 
 # Install AppData and add modalias provides, do not use appstream-util add-provide as it mangles the xml
 install -p -m 0644 -D %{SOURCE6} %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
-%{SOURCE7} supported-gpus/supported-gpus.json %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
+%{__python3} %{SOURCE7} supported-gpus/supported-gpus.json %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
 mkdir -p %{buildroot}%{_datadir}/pixmaps/
 cp %{SOURCE8} %{buildroot}%{_datadir}/pixmaps/
 
