@@ -40,4 +40,4 @@ def main():
     appstream_xml.write(sys.argv[2], encoding="utf-8", xml_declaration=True)
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
